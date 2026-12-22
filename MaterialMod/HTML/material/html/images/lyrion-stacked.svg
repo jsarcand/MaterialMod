@@ -1,0 +1,50 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180">
+  <defs>
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        src: url(data:font/otf;base64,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
+) format('opentype');
+        font-weight: 700;
+      }
+      .bar {
+        fill: #f2f2f0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: vu 1s ease-in-out infinite alternate;
+      }
+      .b1 { animation-duration: .72s; animation-delay: -.2s; }
+      .b2 { animation-duration: .91s; animation-delay: -.6s; }
+      .b3 { animation-duration: .68s; animation-delay: -.1s; }
+      .b4 { animation-duration: 1.13s; animation-delay: -.8s; }
+      .b5 { animation-duration: .83s; animation-delay: -.4s; }
+      .b6 { animation-duration: .76s; animation-delay: -.7s; }
+      .b7 { animation-duration: 1.02s; animation-delay: -.3s; }
+      .b8 { animation-duration: .89s; animation-delay: -.5s; }
+      .b9 { animation-duration: .71s; animation-delay: -.9s; }
+      .b10 { animation-duration: .96s; animation-delay: -.2s; }
+      @keyframes vu {
+        0% { transform: scaleY(.35); }
+        45% { transform: scaleY(1.15); }
+        100% { transform: scaleY(.58); }
+      }
+      text { fill: #f2f2f0; font-family: Montserrat, sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+  <g transform="translate(0 0)">
+    <g transform="translate(72 12) scale(2)">
+      <rect class="bar b1" x="0" y="18.4688" width="2.04256" height="7.0645" rx="1.02128"/>
+      <rect class="bar b2" x="6.34688" y="10.6977" width="2.04256" height="22.6067" rx="1.02128"/>
+      <rect class="bar b3" x="12.69378" y="2.9267" width="2.04256" height="38.1487" rx="1.02128"/>
+      <rect class="bar b4" x="31.73448" y="0" width="2.04256" height="44.0021" rx="1.02128"/>
+      <rect class="bar b5" x="19.04068" y="14.8355" width="2.04256" height="14.331" rx="1.02128"/>
+      <rect class="bar b6" x="25.38758" y="10.6977" width="2.04256" height="22.6067" rx="1.02128"/>
+      <rect class="bar b7" x="38.08138" y="6.5599" width="2.04256" height="30.8823" rx="1.02128"/>
+      <rect class="bar b8" x="50.77518" y="5.6516" width="2.04256" height="32.6989" rx="1.02128"/>
+      <rect class="bar b9" x="44.42828" y="14.4823" width="2.04256" height="15.0375" rx="1.02128"/>
+      <rect class="bar b10" x="57.12211" y="18.4297" width="2.04256" height="7.1427" rx="1.02128"/>
+    </g>
+    <text x="130" y="142" font-size="35" text-anchor="middle">LYRION</text>
+  </g>
+</svg>

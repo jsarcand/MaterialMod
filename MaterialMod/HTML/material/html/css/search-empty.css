@@ -1,0 +1,286 @@
+/* =====================================================================
+ * Search empty state — recent searches, moods, styles, discover
+ * Shown only when the library search query is empty.
+ * Frosted Glass tiles, rounded chips, accent highlights.
+ * ===================================================================== */
+
+.search-empty {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px 20px 28px;
+  color: var(--text-color, #f5f5f7);
+  -webkit-user-select: none;
+  user-select: none;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+#browse-list.browse-list-cols > .search-empty,
+#browse-list.browse-list-cols-flow > .search-empty {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.search-empty-mobile {
+  padding: 8px 16px 32px;
+}
+/* Hide leftover browse-list content (home cards, etc.) while the empty state is shown. */
+#browse-view.browse-lib-search #browse-list:has(> .search-empty-visible) > :not(.search-empty) {
+  display: none !important;
+}
+/* The results pane (mobile.css) is already offset by --lib-search-host-height.
+ * Keep a small inset; search-empty.js still measures the host if needed. */
+#browse-view.browse-lib-search .search-empty-mobile {
+  padding-top: 8px;
+}
+
+.search-empty-section + .search-empty-section {
+  margin-top: 22px;
+}
+.search-empty-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 0 2px;
+}
+.search-empty-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: color-mix(in srgb, var(--text-color, #f5f5f7) 55%, transparent);
+}
+.search-empty-clear {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--primary-color, var(--accent-color, #82b1ff));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 2px;
+  opacity: 0.92;
+}
+.search-empty-clear:hover,
+.search-empty-clear:focus {
+  opacity: 1;
+  text-decoration: underline;
+  outline: none;
+}
+
+.search-empty-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.search-empty-chip,
+.search-empty-mood,
+.search-empty-album {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.search-empty-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.search-empty-chip:hover,
+.search-empty-chip:focus {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color, #82b1ff) 65%, rgba(255,255,255,0.2));
+  outline: none;
+}
+.search-empty-style {
+  font-weight: 600;
+}
+
+.search-empty-moods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+}
+.search-empty-mood {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 76px;
+  padding: 14px 14px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.search-empty-mood:hover,
+.search-empty-mood:focus {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color, #82b1ff) 70%, rgba(255,255,255,0.2));
+  outline: none;
+}
+.search-empty-mood-icon {
+  color: var(--accent-color, var(--primary-color, #82b1ff)) !important;
+  font-size: 22px !important;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 4px;
+  opacity: 0.95;
+}
+.search-empty-mood-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.search-empty-mood-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--text-color, #f5f5f7) 52%, transparent);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-empty-discover {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  min-width: 0;
+  max-width: 100%;
+}
+.search-empty-album {
+  flex: 0 0 auto;
+  width: 112px;
+  background: transparent;
+  padding: 0;
+}
+.search-empty-cover {
+  display: block;
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+.search-empty-album-title,
+.search-empty-album-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.search-empty-album-sub {
+  margin-top: 1px;
+  font-weight: 500;
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--text-color, #f5f5f7) 55%, transparent);
+}
+
+html.theme--light .search-empty-chip,
+html.theme-glass.theme--light .search-empty-chip {
+  background: rgba(28, 28, 30, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 30, 0.12);
+}
+html.theme--light .search-empty-chip:hover,
+html.theme--light .search-empty-chip:focus,
+html.theme-glass.theme--light .search-empty-chip:hover,
+html.theme-glass.theme--light .search-empty-chip:focus {
+  background: rgba(28, 28, 30, 0.10);
+}
+html.theme--light .search-empty-mood,
+html.theme-glass.theme--light .search-empty-mood {
+  background: rgba(28, 28, 30, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 30, 0.12);
+}
+html.theme--light .search-empty-mood:hover,
+html.theme--light .search-empty-mood:focus,
+html.theme-glass.theme--light .search-empty-mood:hover,
+html.theme-glass.theme--light .search-empty-mood:focus {
+  background: rgba(28, 28, 30, 0.09);
+}
+html.theme--light .search-empty-cover,
+html.theme-glass.theme--light .search-empty-cover {
+  background: rgba(28, 28, 30, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 30, 0.08), 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 600px) {
+  .search-empty-moods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .search-empty-mood {
+    min-height: 70px;
+    padding: 12px 12px 10px;
+    border-radius: 16px;
+  }
+  .search-empty-album,
+  .search-empty-cover {
+    width: 96px;
+  }
+  .search-empty-cover {
+    height: 96px;
+  }
+}
+
+
+/* Per-item fade-in for library / radio search results.
+ * Class is set only on first appearance; already-shown items and
+ * RecycleScroller reused rows do not get it again.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .msk-search-item-enter {
+    animation: msk-search-item-fade-in 200ms ease-out both;
+  }
+  .msk-search-item-d0 { animation-delay: 0ms; }
+  .msk-search-item-d1 { animation-delay: 25ms; }
+  .msk-search-item-d2 { animation-delay: 50ms; }
+  .msk-search-item-d3 { animation-delay: 75ms; }
+  .msk-search-item-d4 { animation-delay: 100ms; }
+  .msk-search-item-d5 { animation-delay: 125ms; }
+  .msk-search-item-d6 { animation-delay: 150ms; }
+  .msk-search-item-d7 { animation-delay: 175ms; }
+  .msk-search-item-d8 { animation-delay: 200ms; }
+}
+@keyframes msk-search-item-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

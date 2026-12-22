@@ -1,0 +1,864 @@
+/* 1001 Albums magazine / Hero — keep out of style.css / glass.css */
+
+/* Playfair Display — SIL OFL 1.1 (PlayfairDisplay-OFL.txt). Bundled for offline use. */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../font/PlayfairDisplay-SemiBold.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../font/PlayfairDisplay-SemiBold-LatExt.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../font/PlayfairDisplay-Medium.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../font/PlayfairDisplay-Medium-LatExt.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../font/PlayfairDisplay-Italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../font/PlayfairDisplay-Italic-LatExt.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+#home1001-hero,
+#home1001-page,
+#home1001-hero *,
+#home1001-page * {
+  white-space: normal;
+}
+.home1001-desc,
+.home1001-meta-line,
+.home1001-publish,
+.home1001-saved {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+.home1001-kicker,
+.home1001-kicker-row,
+.home1001-headline,
+.home1001-headline *,
+.home1001-credit,
+.home1001-by,
+.home1001-hist-link,
+.home1001-hist-pill,
+.home1001-play-label,
+.home1001-community {
+  white-space: nowrap !important;
+}
+.home1001-hist-card .s {
+  white-space: nowrap !important;
+}
+
+#home1001-hero,
+#home1001-page {
+  --home1001-p1: #3a3230;
+  --home1001-p2: #242028;
+  --home1001-fill: #1c1e24;
+  --home1001-serif: 'Playfair Display', 'New York', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --home1001-sans: 'Metropolis', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  position: relative;
+  overflow: hidden;
+  color: #f5f5f7;
+  background: var(--home1001-fill);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  flex-shrink: 0;
+  height: 360px;
+  box-sizing: border-box;
+  font-family: var(--home1001-sans);
+}
+
+/* Uniform tonal fill, Glass-harmonized. */
+html.theme-glass #home1001-hero,
+html.theme-glass #home1001-page {
+  background: color-mix(in srgb, var(--home1001-fill) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+#home1001-hero,
+#home1001-page {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Tonal fill layer — interpolated during swipe, eased on snap / keyboard. */
+.home1001-tone {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--home1001-fill, #1c1e24);
+  transition: background-color 400ms ease;
+}
+#home1001-hero.is-swiping .home1001-tone,
+#home1001-page.is-swiping .home1001-tone {
+  transition: none;
+}
+html.theme-glass .home1001-tone {
+  opacity: 0.82;
+}
+.home1001-viewport,
+.home1001-nav,
+.home1001-status,
+.home1001-empty {
+  position: relative;
+  z-index: 1;
+}
+
+#home1001-hero {
+  margin: 4px 8px 16px;
+  border-radius: 18px;
+}
+#home1001-page {
+  margin: 4px 10px 20px;
+  border-radius: 20px;
+  height: 380px;
+}
+
+.home1001-viewport {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.home1001-track {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  align-items: stretch;
+  cursor: grab;
+}
+.home1001-track::-webkit-scrollbar { display: none; }
+.home1001-track.is-dragging {
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+}
+.home1001-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.home1001-inner {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 48px 0 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Artwork flush to the card’s top, bottom and left. Square. Outer corners only. */
+.home1001-art {
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  max-width: 360px;
+  border-radius: 0;
+  border-top-left-radius: inherit;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: none;
+  position: relative;
+  align-self: stretch;
+}
+#home1001-hero .home1001-art {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+#home1001-page .home1001-art {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  max-width: 380px;
+}
+.home1001-art img,
+.home1001-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: none;
+}
+
+/* Play as a glass vignette on the artwork */
+.home1001-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #fff;
+  cursor: pointer;
+  appearance: none;
+}
+.home1001-play-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  flex: 0 0 auto;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.home1001-play:hover .home1001-play-circle,
+.home1001-play:focus-visible .home1001-play-circle {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.home1001-play-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  margin-left: 2px;
+}
+.home1001-play-label { display: none !important; }
+
+.home1001-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 16px 18px 26px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.home1001-kicker-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.home1001-kicker {
+  font-family: var(--home1001-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  font-variant-caps: all-small-caps;
+  opacity: 0.78;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home1001-headline {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--home1001-serif);
+  font-size: 32px;
+  line-height: 1.18;
+  color: inherit;
+  margin: 0;
+}
+#home1001-page .home1001-headline {
+  font-size: 34px;
+}
+.home1001-credit { }
+.home1001-title {
+  font-family: var(--home1001-serif);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.015em;
+}
+.home1001-by {
+  font-family: var(--home1001-serif);
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0.68;
+  margin: 0;
+  font-size: 0.84em;
+}
+.home1001-artist {
+  font-family: var(--home1001-serif);
+  font-weight: 500;
+  font-style: normal;
+}
+.home1001-meta-line {
+  font-size: 15px;
+  opacity: 0.8;
+  margin: 0;
+}
+.home1001-desc {
+  font-size: 16px;
+  line-height: 1.45;
+  opacity: 0.92;
+  max-width: min(40em, 100%);
+  max-height: 8.7em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  margin: 2px 0 0;
+}
+#home1001-page .home1001-desc {
+  -webkit-line-clamp: 7;
+  max-height: 10.15em;
+}
+
+.home1001-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.home1001-stars {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 20px;
+  line-height: 1;
+}
+.home1001-stars button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 1px;
+  margin: 0;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.32;
+  text-shadow: none;
+}
+.home1001-stars button.is-on,
+.home1001-stars button.is-preview {
+  opacity: 1;
+}
+.home1001-stars:hover button { opacity: 0.32; }
+.home1001-stars button:hover,
+.home1001-stars button:has(~ button:hover),
+.home1001-stars:hover button.is-preview {
+  opacity: 1;
+}
+.home1001-community {
+  opacity: 0.82;
+  font-size: 14px;
+}
+.home1001-saved {
+  font-size: 13px;
+  opacity: 0.7;
+}
+.home1001-publish {
+  font-size: 13px;
+  opacity: 0.68;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 500;
+  text-shadow: none;
+}
+.home1001-publish:hover { opacity: 1; }
+
+.home1001-actions { display: none; }
+.home1001-hist-link {
+  appearance: none;
+  background: none !important;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 !important;
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--home1001-sans);
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+  text-decoration: none;
+  text-shadow: none;
+  backdrop-filter: none !important;
+}
+.home1001-hist-link:hover { opacity: 1; }
+.home1001-hist-chevron { margin-left: 0.1em; font-weight: 500; }
+
+.home1001-empty,
+.home1001-status {
+  position: relative;
+  z-index: 2;
+  padding: 28px 24px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* Dots: vertical, right margin, vertically centered */
+.home1001-nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  transform: none;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  z-index: 3;
+  box-sizing: border-box;
+}
+.home1001-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+.home1001-dot {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 8px !important;
+  height: 8px !important;
+  min-width: 8px !important;
+  min-height: 8px !important;
+  max-width: 8px !important;
+  max-height: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: none !important;
+  flex: 0 0 8px !important;
+  cursor: pointer;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  transition: height 0.18s ease, width 0.18s ease, flex-basis 0.18s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.home1001-dot.is-active {
+  background: #fff !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  flex: 0 0 18px !important;
+  transform: none;
+  border-radius: 999px !important;
+}
+.home1001-dot.is-fade { opacity: 0.35; }
+.home1001-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* History index (last page) */
+.home1001-index {
+  padding: 20px 36px 16px 24px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+.home1001-index-title {
+  font-family: var(--home1001-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  font-variant-caps: all-small-caps;
+  opacity: 0.72;
+  margin: 0 0 14px;
+}
+.home1001-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px 10px;
+}
+.home1001-hist-card {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.home1001-hist-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.home1001-hist-card .t {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  max-height: 2.5em;
+  overflow: hidden;
+}
+.home1001-hist-card .s {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Desktop: sit to the right of the Glass shortcuts column, not under it. */
+@media (min-width: 701px) {
+  html.theme-glass #browse-view.browse-home-split #home1001-hero,
+  html.theme-glass #browse-view.browse-home-split #home1001-page {
+    margin-left: var(--home1001-clear-left, var(--glass-split-content-x, calc(var(--browse-home-pane-w, 180px) + 44px)));
+    margin-right: 16px;
+    margin-top: max(14px, var(--home1001-clear-top, 0px));
+  }
+}
+
+@media (max-width: 700px) {
+  /* Visual card is the viewport; dots sit under it, above the now-playing bar. */
+  #home1001-hero,
+  #home1001-page {
+    height: auto;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible;
+    display: grid;
+    grid-template-areas: "card" "nav";
+    grid-template-rows: auto auto;
+    margin: 6px 8px 6px;
+  }
+  #home1001-hero .home1001-tone,
+  #home1001-page .home1001-tone {
+    grid-area: card;
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    border-radius: 18px;
+    z-index: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  #home1001-hero .home1001-viewport,
+  #home1001-page .home1001-viewport {
+    grid-area: card;
+    position: relative;
+    z-index: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: transparent;
+  }
+  html.theme-glass #home1001-hero .home1001-tone,
+  html.theme-glass #home1001-page .home1001-tone {
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  }
+
+  .home1001-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 16px 14px;
+    height: auto;
+  }
+  #home1001-hero .home1001-art,
+  #home1001-page .home1001-art {
+    width: min(44vw, 168px);
+    height: auto;
+    max-width: 168px;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
+    align-self: center;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  /* Home hero: keep the full square + pills + dots above the now-playing bar on 390px. */
+  #home1001-hero .home1001-inner {
+    padding: 12px 14px 10px;
+    gap: 6px;
+  }
+  #home1001-hero .home1001-art {
+    width: min(36vw, 140px);
+    max-width: 140px;
+  }
+  #home1001-page .home1001-art {
+    width: min(48vw, 188px);
+    max-width: 188px;
+  }
+  /* Full square cover — no overlay play, no edge crop. */
+  .home1001-play-overlay { display: none !important; }
+
+  .home1001-meta {
+    padding: 4px 2px 0;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .home1001-kicker-row { gap: 8px; }
+  .home1001-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  /* Historique lives in the pill row, like the Plex-era chips. */
+  .home1001-hist-link { display: none !important; }
+
+  .home1001-headline {
+    font-size: 24px;
+    line-height: 1.18;
+    white-space: normal !important;
+    overflow: visible;
+    text-overflow: unset;
+  }
+  #home1001-page .home1001-headline { font-size: 26px; }
+  .home1001-title,
+  .home1001-credit {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+  }
+  .home1001-credit {
+    font-size: 0.72em;
+    margin-top: 2px;
+    opacity: 0.95;
+  }
+  .home1001-meta-line {
+    font-size: 14px;
+    white-space: normal !important;
+  }
+  #home1001-hero .home1001-desc { display: none; }
+  .home1001-desc {
+    -webkit-line-clamp: 3;
+    max-height: 4.4em;
+    font-size: 14px;
+  }
+  .home1001-rating { margin-top: 2px; gap: 6px 10px; }
+  .home1001-stars button { font-size: 18px; }
+
+  /* Plex-era composition: big white Play + Écouter, Historique as a glass pill. */
+  .home1001-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  #home1001-hero .home1001-actions { margin-top: 4px; }
+  #home1001-hero .home1001-actions .home1001-play-circle {
+    width: 48px;
+    height: 48px;
+  }
+  .home1001-actions .home1001-play {
+    position: static;
+    right: auto;
+    bottom: auto;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .home1001-actions .home1001-play-circle {
+    width: 52px;
+    height: 52px;
+    background: #fff;
+    color: #16110f;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .home1001-actions .home1001-play:hover .home1001-play-circle,
+  .home1001-actions .home1001-play:focus-visible .home1001-play-circle {
+    transform: scale(1.06);
+    background: #fff;
+  }
+  .home1001-actions .home1001-play-icon {
+    width: 22px;
+    height: 22px;
+    color: #16110f;
+  }
+  .home1001-actions .home1001-play-label {
+    display: inline !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+  .home1001-hist-pill {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    border: 0 !important;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: inherit !important;
+    border-radius: 999px !important;
+    padding: 10px 18px !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    font-family: var(--home1001-sans);
+    font-size: 13px !important;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: none !important;
+    text-transform: none !important;
+  }
+  .home1001-hist-pill:hover { filter: brightness(1.1); }
+
+  /* Dots: horizontal, centered under the card. */
+  .home1001-nav,
+  #home1001-page .home1001-nav {
+    grid-area: nav;
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0 2px;
+  }
+  #home1001-hero .home1001-nav { padding: 8px 0 0; }
+  .home1001-dots {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .home1001-dot {
+    width: 8px !important;
+    height: 8px !important;
+    min-width: 8px !important;
+    min-height: 8px !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+    flex: 0 0 8px !important;
+  }
+  .home1001-dot.is-active {
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 8px !important;
+    min-height: 8px !important;
+    max-height: 8px !important;
+    flex: 0 0 18px !important;
+  }
+  .home1001-index { padding: 14px 16px 12px; }
+  .home1001-index-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+  }
+}
+
+/* Hide the original 1001 home strip when the Hero is in place. */
+#browse-view.home1001-hero-on .home1001-src-row {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#browse-view.home1001-page-on #browse-list {
+  display: none !important;
+}

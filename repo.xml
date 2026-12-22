@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extensions>
+  <details>
+    <title lang="EN">Material Mod</title>
+    <title lang="FR">Material Mod</title>
+  </details>
+  <plugins>
+    <plugin name="MaterialMod" version="1.0.0" minTarget="7.9.0" maxTarget="*">
+      <title lang="EN">Material Mod</title>
+      <title lang="FR">Material Mod</title>
+      <desc lang="EN">Modified Material interface for Lyrion. Turn off Material Skin, install Material Mod, then restart. The page stays at /material/.</desc>
+      <desc lang="FR">Interface Material modifiée pour Lyrion. Désactivez Material Skin, installez Material Mod, puis redémarrez. La page reste sur /material/.</desc>
+      <changes lang="EN">1.0.0: First installable release.</changes>
+      <changes lang="FR">1.0.0 : Première version installable.</changes>
+      <creator>JS Arcand</creator>
+      <email>info@jsarcand.com</email>
+      <link>https://github.com/jsarcand/MaterialMod</link>
+      <url>https://raw.githubusercontent.com/jsarcand/MaterialMod/main/dist/MaterialMod-1.0.0.zip</url>
+      <sha>9713d76fcd4e566e0ddd5540872394dcd737ed80</sha>
+    </plugin>
+  </plugins>
+</extensions>

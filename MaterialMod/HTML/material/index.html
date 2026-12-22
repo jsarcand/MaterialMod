@@ -1,0 +1,469 @@
+<!--
+ * LMS-Material
+ *
+ * Copyright (c) 2018-2026 Craig Drummond <craig.p.drummond@gmail.com>
+ * MIT license.
+-->
+
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui, viewport-fit=cover, interactive-widget=overlays-content">
+  <style>
+    html.msk-booting, html.msk-booting body { background: var(--msk-boot-bg, #212121) !important; }
+    html.msk-booting #app { opacity: 0 !important; }
+    html.msk-booting body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 2147483646;
+      background: var(--msk-boot-bg, #212121);
+      pointer-events: none;
+    }
+    html.msk-ready #app {
+      opacity: 1 !important;
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.msk-ready.msk-booting body::after {
+      opacity: 0;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+  </style>
+  <script>document.documentElement.classList.add('msk-booting');</script>
+  [% PERL %]
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/font/font.css")."\" rel=\"stylesheet\">\n");
+  [% END %]
+  <!--CSS start-->
+  [% PERL %]
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/lib/vuetify.min.css")."\" rel=\"stylesheet\">\n");
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/lib/vue-virtual-scroller.css")."\" rel=\"stylesheet\">\n");
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/lib/swiper.min.css")."\" rel=\"stylesheet\">\n");
+  [% END %]
+  <!--CSS end-->
+  [% PERL %]
+  my $version=Plugins::MaterialMod::Plugin->getPluginVersion();
+  my $windowTitle=Plugins::MaterialMod::Plugin->getWindowTitle();
+  my $ua=$stash->get("userAgent");
+  my $query=$stash->get("url_query");
+  my $theme='dark';
+  my $themeColor='212121';
+  my $mobile=index($ua, 'Android') != -1 || index($ua, 'iPad') != -1 || index($ua, 'iPhone') != -1 || index($ua, 'SafariViewService') != -1 || index($ua, 'MobileSafari') != -1 || (index($ua, 'Macintosh') != -1 && index($ua, '(KHTML, like Gecko) Version') != -1) ? 1 : 0;
+  # Now check to see if defaultTheme or themeColor were specified in URL
+  my $start = index($query, 'defaultTheme=');
+  if ($start!=-1) {
+    $start += 13;
+    my $end = index($query, "&", $start);
+    if ($end!=-1) {
+      $theme = substr($query, $start, $end-$start);
+    } else {
+      $theme = substr($query, $start);
+    }
+  }
+  $start = index($query, 'themeColor=');
+  if ($start!=-1) {
+    $start += 11;
+    my $end = index($query, "&", $start);
+    if ($end!=-1) {
+      $themeColor = substr($query, $start, $end-$start);
+    } else {
+      $themeColor = substr($query, $start);
+    }
+  }
+  print("  <link href=\"html/css/themes/${theme}.css?r=$version\" rel=\"stylesheet\" id=\"themecss\" onerror=\"setTheme('dark')\">\n");
+  print("  <link href=\"html/css/colors/blue.css?r=$version\" rel=\"stylesheet\" id=\"colorcss\">\n");
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/css/style.css")."\" rel=\"stylesheet\">\n");
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/css/library-fusion.css")."\" rel=\"stylesheet\">\n");
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/css/search-empty.css")."\" rel=\"stylesheet\">\n");
+  print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/css/home-1001.css")."\" rel=\"stylesheet\">\n");
+  if ($mobile == 1) {
+    print("  <link href=\"html/css/mobile.css?r=$version\" rel=\"stylesheet\" id=\"layoutcss\">\n");
+    print("  <link href=\"".Plugins::MaterialMod::Plugin->assetUrl("html/css/other/mobile-scroll.css")."\" rel=\"stylesheet\" id=\"scrollcss\">\n");
+  } else {
+    print("  <link href=\"html/css/desktop.css?r=$version\" rel=\"stylesheet\" id=\"layoutcss\">\n");
+  }
+  print("  <link href=\"html/css/covers/round.css?r=$version\" rel=\"stylesheet\" id=\"covercss\">\n");
+  print("  <link href=\"html/css/variant/standard.css?r=$version\" rel=\"stylesheet\" id=\"variantcss\">\n");
+  print("  <link href=\"/material/customcss/".($mobile==1 ? "mobile" : "desktop")."\" rel=\"stylesheet\" id=\"customcss\">\n");
+  print("  <script>window.MSK_REV=\"".$version."\";</script>\n");
+  print <<'MSKBOOT';
+  <script>
+  (function(){
+    var P='lms-material::';
+    function ls(k){ try { return localStorage.getItem(P+k); } catch(e){ return null; } }
+    var rev = window.MSK_REV || '';
+    function setHref(id, href){
+      var el=document.getElementById(id);
+      if (el && href && el.getAttribute('href')!==href) { el.setAttribute('href', href); }
+    }
+    var q = location.search||'';
+    function qv(name){
+      var m = q.match(new RegExp('[?&]'+name+'=([^&]*)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+    var chosen = qv('layout') || ls('layout');
+    var w = window.innerWidth||0, h = window.innerHeight||1;
+    var ua = navigator.userAgent||'';
+    var isMob = (navigator.userAgentData && navigator.userAgentData.mobile) ||
+                /Android|webOS|iPhone|iPad|BlackBerry|Windows Phone|Opera Mini|IEMobile|Mobile/i.test(ua) ||
+                (typeof window.orientation!=='undefined' && 'ontouchstart' in window) ||
+                (navigator.maxTouchPoints>1 && /MacIntel/i.test(navigator.platform||ua));
+    var desktop;
+    if (chosen==='desktop') {
+      desktop = !(isMob && (w<=h || w<800));
+    } else if (chosen==='mobile') {
+      desktop = false;
+    } else {
+      desktop = w>=600 && h>=425;
+      if (isMob) { desktop = (w>h && w>=800); }
+    }
+    setHref('layoutcss', 'html/css/'+(desktop?'desktop':'mobile')+'.css?r='+rev);
+    var custom = document.getElementById('customcss');
+    if (custom && !qv('css')) {
+      var want = '/material/customcss/'+(desktop?'desktop':'mobile');
+      if (custom.getAttribute('href')!==want) custom.setAttribute('href', want);
+    }
+    var chosenTheme = (qv('defaultTheme') || ls('theme') || 'dark').replace('darker','dark');
+    var colored = chosenTheme.indexOf('-colored')>=0;
+    var theme = chosenTheme;
+    if (theme.indexOf('auto')===0) {
+      var light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var plat = navigator.platform||'';
+      if (/iPhone|iPad|Android/i.test(ua)) theme = light ? 'mac/light/Mojave' : 'mac/dark/Mojave-Dark';
+      else if (plat.indexOf('Linux')>=0) theme = light ? 'linux/light/Adwaita' : 'linux/dark/Adwaita-Dark';
+      else if (plat.indexOf('Win')>=0) theme = light ? 'windows/light/Windows-10' : 'windows/dark/Windows-10-Dark';
+      else theme = light ? 'mac/light/Mojave' : 'mac/dark/Mojave-Dark';
+      if (colored) theme += '-colored';
+    }
+    var parts = theme.split('-');
+    var variant = (parts.length>1 && (parts[parts.length-1]==='colored' || parts[parts.length-1]==='standard')) ? parts.pop() : 'standard';
+    var themeName = parts.join('-');
+    if (themeName.indexOf('user:')===0) {
+      setHref('themecss', '/material/usertheme/'+themeName.substring(5)+'?r='+rev);
+    } else {
+      setHref('themecss', 'html/css/themes/'+themeName+'.css?r='+rev);
+    }
+    setHref('variantcss', 'html/css/variant/'+variant+'.css?r='+rev);
+    var isGlass = themeName==='glass';
+    document.documentElement.classList.toggle('theme-glass', isGlass);
+    var isLight = /light/i.test(themeName) && !/\/dark\//i.test(themeName) && !/Dark/i.test(themeName);
+    document.documentElement.style.setProperty('--msk-boot-bg', isGlass ? '#07080c' : (isLight ? '#f5f5f5' : '#212121'));
+    var color = ls('color') || 'blue';
+    if (color.indexOf('user:')===0) setHref('colorcss', '/material/usercolor/'+color.substring(5)+'?r='+rev);
+    else if (color && color!=='from-cover') setHref('colorcss', 'html/css/colors/'+color+'.css?r='+rev);
+    if (ls('roundCovers')==='false') setHref('covercss', 'html/css/covers/square.css?r='+rev);
+    setTimeout(function(){
+      var html=document.documentElement;
+      if (!html.classList.contains('msk-ready')) {
+        html.classList.add('msk-ready');
+        setTimeout(function(){ html.classList.remove('msk-booting'); }, 700);
+      }
+    }, 1600);
+  })();
+  </script>
+MSKBOOT
+
+  print("  <title>${windowTitle}</title>\n");
+  print("  <meta name=\"apple-mobile-web-app-title\" content=\"${windowTitle}\">\n");
+  print("  <meta name=\"application-name\" content=\"${windowTitle}\">\n");
+  print("  <meta name=\"theme-color\" content=\"#${themeColor}\">\n");
+  print("  <link href=\"/material/material.webmanifest?themeColor=${themeColor}\" rel=\"manifest\">\n");
+  print("  <link href=\"html/images/icon.png\" rel=\"icon shortcut\" type=\"image/png\" sizes=\"512x512\">\n");
+  if ($mobile == 0) {
+    print("  <link href=\"html/images/icon-80.png\" rel=\"icon shortcut\" type=\"image/png\" sizes=\"80x80\">\n");
+  }
+  print("  <link href=\"html/images/icon-192.png\" rel=\"icon shortcut\" type=\"image/png\" sizes=\"192x192\">\n");
+  print("  <link href=\"html/images/icon-1024.png\" rel=\"icon shortcut\" type=\"image/png\" sizes=\"1024x1024\">\n");
+  print("  <link href=\"html/images/icon.png\" rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"512x512\">\n");
+  if ($mobile == 0) {
+    print("  <link href=\"html/images/icon-80.png\" rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"80x80\">\n");
+  }
+  print("  <link href=\"html/images/icon-192.png\" rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"192x192\">\n");
+  print("  <link href=\"html/images/icon-1024.png\" rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"1024x1024\">\n");
+  print("  <meta name=\"mobile-web-app-capable\" content=\"yes\">\n");
+  print("  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n");
+  print("  <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\">\n");
+  print("  </head>\n");
+  # Splitter positioning was changed because of #589, but this change then broke zooming on Android APK
+  # So, set class type so that CSS can be modified to position splitter differently for Android.
+  if (index($ua, 'Android') != -1) {
+    print(" <body class=\"IS_ANDROID\">\n");
+  } else {
+    print(" <body class=\"IS_NOT_ANDROID\">\n");
+  }
+  [% END %]
+  <div id="app" v-cloak>
+   <v-app class="lms-app" :dark="darkUi" v-touch:start="touchStart" v-touch:end="touchEnd" v-bind:class="{'no-navbar':!desktopLayout && MBAR_REP_NAV==mobileBar, 'mbar-thick':!desktopLayout && MBAR_THICK==mobileBar, 'mbar-thin':!desktopLayout && MBAR_THIN==mobileBar, 'np-full':nowPlayingFull, 'np-sheet-open':npSheetOpen, 'info-open':infoOpen, 'info-open-expanded':infoOpen && infoExpanded && desktopLayout, 'tinted':tinted, 'notracks':queueEmpty, 'page-browse':!desktopLayout && page=='browse', 'page-queue':!desktopLayout && page=='queue', 'lms-lyrion'
+   :lyrionColors}">
+    <div id="stringLenCheckElem" style="display:hidden; position:fixed; top:0px;"></div>
+    <v-snackbar style="z-index:3000" v-model="snackbar.show" :multi-line="true" :timeout="snackbar.timeout ? snackbar.timeout : 2500" :color="snackbar.color" top>{{ snackbar.msg }}</v-snackbar>
+    <lms-currentcover></lms-currentcover>
+    <lms-server></lms-server>
+    <lms-toolbar></lms-toolbar>
+    <lms-splitter :margin="(desktopLayout && showQueuePane) ? 20 : 0" class="hide-for-mini">
+     <div slot="left-pane"><lms-browse v-show="desktopLayout || page=='browse' || page=='queue'"></lms-browse></div>
+     <div slot="right-pane"><lms-queue v-show="desktopLayout ? showQueuePane : (page=='browse' || page=='queue')"></lms-queue></div>
+    </lms-splitter>
+    <lms-now-playing></lms-now-playing>
+    <lms-navdrawer></lms-navdrawer>
+    <lms-bottomnav v-if="!desktopLayout"></lms-bottomnav>
+    <lms-ui-settings v-if="dialogs.uisettings"></lms-ui-settings>
+    <lms-app-settings v-if="dialogs.appsettings"></lms-app-settings>
+    <lms-player-settings v-if="dialogs.playersettings"></lms-player-settings>
+    <lms-player-settings-plugin v-if="dialogs.playersettingsplugin"></lms-player-settings-plugin>
+    <lms-presets-editor v-if="dialogs.presetseditor"></lms-presets-editor>
+    <lms-scenes-editor v-if="dialogs.sceneseditor"></lms-scenes-editor>
+    <lms-bluetooth v-if="dialogs.bluetooth"></lms-bluetooth>
+    <lms-information-dialog v-if="dialogs.info"></lms-information-dialog>
+    <lms-sync-dialog v-if="dialogs.sync"></lms-sync-dialog>
+    <lms-groupplayers-dialog v-if="dialogs.group"></lms-groupplayers-dialog>
+    <lms-volume v-if="dialogs.volume"></lms-volume>
+    <lms-groupvolume v-if="dialogs.groupvolume"></lms-groupvolume>
+    <lms-manage-players v-if="dialogs.manage"></lms-manage-players>
+    <lms-manage-plugins v-if="dialogs.manageplugins"></lms-manage-plugins>
+    <lms-playerlist-dialog v-if="dialogs.playerlist"></lms-playerlist-dialog>
+    <lms-randommix v-if="dialogs.rndmix"></lms-randommix>
+    <lms-favorite v-if="dialogs.favorite"></lms-favorite>
+    <lms-rating-dialog v-if="dialogs.rating"></lms-rating-dialog>
+    <lms-sleep-dialog v-if="dialogs.sleep"></lms-sleep-dialog>
+    <lms-search-dialog v-if="dialogs.search"></lms-search-dialog>
+    <lms-info-dialog v-if="dialogs.iteminfo"></lms-info-dialog>
+    <lms-iframe-dialog v-if="dialogs.iframe"></lms-iframe-dialog>
+    <lms-dstm-dialog v-if="dialogs.dstm"></lms-dstm-dialog>
+    <lms-savequeue v-if="dialogs.savequeue"></lms-savequeue>
+    <lms-icon-dialog v-if="dialogs.icon"></lms-icon-dialog>
+    <lms-prompt-dialog v-if="dialogs.prompt"></lms-prompt-dialog>
+    <lms-choice-dialog v-if="dialogs.choice"></lms-choice-dialog>
+    <lms-addtoplaylist-dialog v-if="dialogs.addtoplaylist"></lms-addtoplaylist-dialog>
+    <lms-file-dialog v-if="dialogs.file"></lms-file-dialog>
+    <lms-advancedsearch-dialog v-if="dialogs.advancedsearch"></lms-advancedsearch-dialog>
+    <lms-downloadstatus v-if="dialogs.downloadstatus"></lms-downloadstatus>
+    <lms-gallery v-if="dialogs.gallery"></lms-gallery>
+    <lms-npshare-dialog v-if="dialogs.npshare"></lms-npshare-dialog>
+    <lms-screensaver></lms-screensaver>
+    <lms-volumeoverlay></lms-volumeoverlay>
+    <lms-mediasession></lms-mediasession>
+    <div class="msk-bottom-fade" aria-hidden="true"></div>
+   </v-app>
+  </div>
+  [% PERL %]
+  my $lmsVersion=Plugins::MaterialMod::Plugin->getLmsVersion();
+  my $version=Plugins::MaterialMod::Plugin->getPluginVersion();
+  my $windowTitle=Plugins::MaterialMod::Plugin->getWindowTitle();
+  my $hideSettings=Plugins::MaterialMod::Plugin->getHideSettings();
+  my $statsEnabled=main::STATISTICS();
+  my $kioskMode=Plugins::MaterialMod::Plugin->getKioskMode();
+  my $hideForKiosk=Plugins::MaterialMod::Plugin->getHideForKiosk();
+  my $skinLanguages=Plugins::MaterialMod::Plugin->getSkinLanguages();
+  my $homeExtra=Plugins::MaterialMod::Plugin->getHomeExtra3rdPartyItems();
+  my $maxPlaylistEditSize=$lmsVersion>=80400 ? 1000 : 250;
+
+  # Query some LMS settingsnow to save JavaScript needing to make calls at start-up.
+  my $rndMix=Slim::Utils::PluginManager->isEnabled('Slim::Plugin::RandomPlay::Plugin') ? 1 : 0;
+  my $remoteLibraries=Slim::Utils::PluginManager->isEnabled('Slim::Plugin::RemoteLibrary::Plugin') ? 1 : 0;
+  my $cdPlayer=Slim::Utils::PluginManager->isEnabled('Plugins::CDplayer::Plugin') ? 1 : 0;
+  my $ratingsPlugin=Slim::Utils::PluginManager->isEnabled('Plugins::RatingsLight::Plugin')
+                    ? '"ratingslight"'
+                    : Slim::Utils::PluginManager->isEnabled('Plugins::TrackStat::Plugin')
+                      ? '"trackstat"'
+                      : 'undefined';
+  my $customSkip=Slim::Utils::PluginManager->isEnabled('Plugins::CustomSkip3::Plugin') ||
+                 Slim::Utils::PluginManager->isEnabled('Plugins::CustomSkip::Plugin') ? 1 : 0;
+  my $youTube=Slim::Utils::PluginManager->isEnabled('Plugins::YouTube::Plugin') ? 1 : 0;
+  my $mai=Slim::Utils::PluginManager->isEnabled('Plugins::MusicArtistInfo::Plugin') ? 1 : 0;
+  my $dstm=Slim::Utils::PluginManager->isEnabled('Slim::Plugin::DontStopTheMusic::Plugin') ? 1 : 0;
+  my $blissMixer=Slim::Utils::PluginManager->isEnabled('Plugins::BlissMixer::Plugin') ? 1 : 0;
+  my $lastMix=Slim::Utils::PluginManager->isEnabled('Plugins::LastMix::Plugin') ? 1 : 0;
+  my $artistPics=$mai && Plugins::MaterialMod::Plugin->readIntPref('plugin.musicartistinfo', 'browseArtistPictures', 1);
+  my $srvEmblem=Plugins::MaterialMod::Plugin->readIntPref('plugin.onlinelibrary', 'enableServiceEmblem', 1);
+  my $users=Slim::Utils::PluginManager->isEnabled('Plugins::Users::Plugin') ? 1 : 0;
+  my $contextStats=Slim::Utils::PluginManager->isEnabled('Plugins::ContextStats::Plugin') ? 1 : 0;
+
+  my $supportReleaseTypes=Plugins::MaterialMod::Plugin->readIntPref('server', 'ignoreReleaseTypes', 0) ? "false" : "true";
+  my $groupArtistAlbumsByReleaseType=Plugins::MaterialMod::Plugin->readIntPref('server', 'groupArtistAlbumsByReleaseType', 1);
+  my $noGenreFilter=Plugins::MaterialMod::Plugin->readIntPref('server', 'noGenreFilter', 0);
+  my $noRoleFilter=Plugins::MaterialMod::Plugin->readIntPref('server', 'noRoleFilter', 0);
+  my $browseagelimit=Plugins::MaterialMod::Plugin->readIntPref('server', 'browseagelimit', 100);
+  my $groupdiscs=Plugins::MaterialMod::Plugin->readIntPref('server', 'groupdiscs', 0);
+  my $variousArtistsString=Plugins::MaterialMod::Plugin->readStringPref('server', 'variousArtistsString', 'Various Artists');
+  my $lang=Plugins::MaterialMod::Plugin->readStringPref('server', 'language', 'en');
+  my $h12=index(Plugins::MaterialMod::Plugin->readStringPref('server', 'timeFormat', '%H.%M'), '%I')>0 ? "true" : "false";
+  my $osName=Plugins::MaterialMod::Plugin->getOsName();
+  my $haveDarkLogic=Plugins::MaterialMod::Plugin->getHaveDarkLogic();
+
+  my $ua=$stash->get("userAgent");
+  my $mobile = index($ua, 'Android') != -1 || index($ua, 'iPad') != -1 || index($ua, 'iPhone') != -1 || index($ua, 'MobileSafari') != -1 ? 1 : 0;
+  print("<script>const LMS_MATERIAL_REVISION=\"$version\";");
+  print("const LMS_VERSION=$lmsVersion;");
+  print("const LMS_WINDOW_TITLE=\"$windowTitle\";");
+  print("const LMS_SETTINGS_HIDE=\"$hideSettings\";");
+  print("const LMS_STATS_ENABLED=$statsEnabled;");
+  print("const LMS_KIOSK_MODE=$kioskMode;");
+  print("const HIDE_FOR_KIOSK=new Set([$hideForKiosk]);");
+  print("const LMS_SKIN_LANGUAGES=new Set([$skinLanguages]);");
+  print("const LMS_MAX_PLAYLIST_EDIT_SIZE=$maxPlaylistEditSize;");
+  print("const LMS_MOBILE_SCROLL=$mobile;");
+  print("const LMS_P_RL=$remoteLibraries;");
+  print("const LMS_P_CD=$cdPlayer;");
+  print("const LMS_P_RP=$ratingsPlugin;");
+  print("const LMS_P_CS=$customSkip;");
+  print("const LMS_P_YT=$youTube;");
+  print("const LMS_P_MAI=$mai;");
+  print("const LMS_P_DSTM=$dstm;");
+  print("const LMS_P_BMIX=$blissMixer;");
+  print("const LMS_P_LMIX=$lastMix;");
+  print("const LMS_P_RMIX=$rndMix;");
+  print("const LMS_P_USERS=$users;");
+  print("const LMS_DEF_ARTIST_PICS=$artistPics;");
+  print("const LMS_DEF_SRV_EMBLEM=$srvEmblem;");
+  print("const LMS_DEF_NO_GENRE_FILTER=$noGenreFilter;");
+  print("const LMS_DEF_NO_ROLE_FILTER=$noRoleFilter;");
+  print("const LMS_NEW_MUSIC_LIMIT=$browseagelimit;");
+  print("const LMS_DEF_GROUP_DISCS=$groupdiscs;");
+  print("const LMS_DEF_VA_STRING=\"$variousArtistsString\";");
+  print("const LMS_LANG=\"$lang\";");
+  print("const LMS_DEF_SUPPORT_RELEASE_TYPES=$supportReleaseTypes;");
+  print("const LMS_DEF_GROUP_BY_RELEASE_TYPE=$groupArtistAlbumsByReleaseType;");
+  print("const LMS_DEF_12HR=$h12;");
+  print("const LMS_DARK_LOGIC=$haveDarkLogic;");
+  print("const LMS_OS_NAME=\"$osName\";");
+  print("const LMS_3RDPARTY_HOME_EXTRA=$homeExtra;");
+  print("const LMS_P_CSTATS=$contextStats;");
+  print("</script>\n");
+  [% END %]
+  <!--JS start-->
+  [% PERL %]
+  # dev=1 keeps the separate scripts and the full Vue build.
+  # Otherwise one precompiled bundle from tools/build-material-boot.mjs.
+  my $query = $stash->get("url_query") || "";
+  my $dev = ($query =~ /(?:^|&)dev=1(?:&|$)/) ? 1 : 0;
+  if ($dev) {
+    my @bootScripts = qw(
+      html/lib/axios.min.js
+      html/lib/libcometd.min.js
+      html/lib/idb-keyval-iife.min.js
+      html/lib/vue.min.js
+      html/lib/vuetify.min.js
+      html/lib/vuex.min.js
+      html/lib/intersection-observer.min.js
+      html/lib/vue-virtual-scroller.min.js
+      html/lib/vue-lazyload.js
+      html/lib/vue-touch-events.min.js
+      html/lib/swiper.min.js
+      html/lib/vue-awesome-swiper.js
+      html/lib/mousetrap.min.js
+      html/lib/fast-average-color.min.js
+      html/lib/clickoutside.min.js
+      html/lib/longpress.min.js
+      html/js/mobile-scroll.js
+      html/js/actions.js
+      html/js/constants.js
+      html/js/customactions.js
+      html/js/emblems.js
+      html/js/track-sources.js
+      html/js/color-morph.js
+      html/js/currentcover.js
+      html/js/utils.js
+      html/js/msk-sortable.js
+      html/js/lmsoptions.js
+      html/js/windowcontrols.js
+      html/js/toolbar.js
+      html/js/navdrawer.js
+      html/js/bottomnav.js
+      html/js/icon-mapping.js
+      html/js/itemlinks.js
+      html/js/resizer.js
+      html/js/splitter.js
+      html/js/list-swipe.js
+      html/js/browse-zoom.js
+      html/js/context-stats-home.js
+      html/js/browse-page.js
+      html/js/playpause-icon.js
+      html/js/visualizer.js
+      html/js/nowplaying-page.js
+      html/js/progressbar.js
+      html/js/queue-page.js
+      html/js/screensaver.js
+      html/js/server.js
+      html/js/search-field.js
+      html/js/search-empty.js
+      html/js/search-list.js
+      html/js/switch.js
+      html/js/text-field.js
+      html/js/volume-control.js
+      html/js/volume-overlay.js
+      html/js/mediasession.js
+      html/js/i18n.js
+      html/js/store.js
+      html/js/main.js
+    );
+    foreach my $rel (@bootScripts) {
+      print("  <script src=\"".Plugins::MaterialMod::Plugin->assetUrl($rel)."\"></script>\n");
+    }
+  } else {
+    print("  <script src=\"".Plugins::MaterialMod::Plugin->assetUrl("html/boot/material-boot.js")."\"></script>\n");
+  }
+  [% END %]
+  <!--JS end-->
+  <script src="material/custom.js"></script>
+  <script type="text/javascript">
+   // DEFFERED start
+   function addJsToDocument(path, js, rev, done) {
+     var pending = js.length;
+     function finish() {
+       pending--;
+       if (pending<=0 && done) { done(); }
+     }
+     for (let i=0, len=js.length; i<len; ++i) {
+       var element = document.createElement("script");
+       element.src = path+js[i]+".js?r="+((rev && typeof rev==="object") ? (rev[js[i]]||(window.MSK_REV||"")) : rev);
+       if (done) { element.onload = element.onerror = finish; }
+       document.body.appendChild(element);
+     }
+     if (done && pending<=0) { done(); }
+   }
+   function addCssToDocument(path, css, rev) {
+     for (let i=0, len=css.length; i<len; ++i) {
+       var element = document.createElement("link");
+       element.href = path+css[i]+".css?r="+rev;
+       element.rel = "stylesheet";
+       document.body.appendChild(element);
+     }
+   }
+   function loadOtherFiles() {
+     [% PERL %]
+     # Not needed to paint home, the player bar, or browse. Loaded after window load.
+     # The normal path is html/boot/material-late.js from tools/build-material-boot.mjs.
+     my $ua=$stash->get("userAgent") || "";
+     my $query=$stash->get("url_query") || "";
+     my $dev = ($query =~ /(?:^|&)dev=1(?:&|$)/) ? 1 : 0;
+     my $useDndPolyfill = (index($ua, 'Android') != -1 && index($query, 'dndPolyfill=0') == -1 ) || index($query, 'dndPolyfill=1') != -1 ? 1 : 0;
+     if ($dev) {
+       my @lateLibs=qw(vibrant.min Sortable.min);
+       print("addJsToDocument(\"html/lib/\", [".join(", ", map { "\"$_\"" } @lateLibs)."], {".join(", ", map { "\"$_\":\"".Plugins::MaterialMod::Plugin->assetRev("html/lib/$_.js")."\"" } @lateLibs)."});\n");
+       my @late=qw(player-prefs-menu np-parallax home-1001 library-fusion presets-editor-dialog scenes-editor-dialog bluetooth-dialog manage-plugins-dialog);
+       my @deferred=(@late, qw(browse-resp browse-functions nowplaying-functions prompt-dialog choice-dialog standarditems sync-dialog groupplayers-dialog ui-settings app-settings player-settings player-settings-plugin volume information randommix-dialog rating-dialog manage-players playerlist-dialog favorite-dialog sleep-dialog info-dialog iframe-dialog icon-dialog dstm-dialog savequeue-dialog addtoplaylist-dialog file-dialog groupvolume-dialog advancedsearch-dialog npshare-dialog download gallery utils-deferred));
+       print("addJsToDocument(\"html/js/\", [".join(", ", map { "\"$_\"" } @deferred)."], {".join(", ", map { "\"$_\":\"".Plugins::MaterialMod::Plugin->assetRev("html/js/$_.js")."\"" } @deferred)."});\n");
+     } else {
+       my $lateRev=Plugins::MaterialMod::Plugin->assetRev("html/boot/material-late.js");
+       print("addJsToDocument(\"html/boot/\", [\"material-late\"], {\"material-late\":\"$lateRev\"});\n");
+     }
+     if ($useDndPolyfill == 1) {
+       my $dndRev=Plugins::MaterialMod::Plugin->assetRev("html/lib/mobile-drag-drop.min.js");
+       print("addJsToDocument(\"html/lib/\", [\"mobile-drag-drop.min\"], {\"mobile-drag-drop.min\":\"$dndRev\"}, function(){ if (window.MobileDragDrop) { MobileDragDrop.polyfill({ forceApply:true, holdToDrag:250 }); } });\n");
+     }
+     [% END %]
+     addCssToDocument("html/lib/photoswipe/", ["photoswipe.min", "default-skin/default-skin.min"], "4.1.2");
+     addJsToDocument("html/lib/photoswipe/", ["photoswipe.min", "photoswipe-ui-default.min"], "4.1.2");
+   }
+   // DEFFERED end
+   if (window.addEventListener) {
+     window.addEventListener("load", loadOtherFiles, false);
+   } else if (window.attachEvent) {
+     window.attachEvent("onload", loadOtherFiles);
+   } else {
+     window.onload = loadOtherFiles;
+   }
+  </script>
+ </body>
+</html>
+
